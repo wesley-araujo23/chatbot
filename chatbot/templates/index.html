@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot Escolar</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-container">
+    <h2>Chatbot Escolar</h2>
+
+    <div id="chat-box"></div>
+
+    <input type="text" id="mensagem" placeholder="Digite sua pergunta...">
+    <button onclick="enviarMensagem()">Enviar</button>
+</div>
+
+<script>
+function enviarMensagem() {
+    let mensagem = document.getElementById('mensagem').value;
+
+    fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mensagem: mensagem})
+    })
+    .then(response => response.json())
+    .then(data => {
+        let chatBox = document.getElementById('chat-box');
+
+        chatBox.innerHTML += `<p><strong>Você:</strong> ${mensagem}</p>`;
+        chatBox.innerHTML += `<p><strong>Bot:</strong> ${data.resposta}</p>`;
+
+        document.getElementById('mensagem').value = '';
+    });
+}
+</script>
+
+</body>
+</html>
